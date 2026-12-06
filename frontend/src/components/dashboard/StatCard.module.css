@@ -1,0 +1,87 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+/* Whole-card link: the card gets a stronger border and shadow on hover */
+.link {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover .card {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+.link:hover .arrow {
+  color: var(--color-accent-strong);
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+}
+
+.neutral {
+  background: var(--status-closed-bg);
+  color: var(--status-closed-text);
+}
+
+.accent {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+.warning {
+  background: var(--status-submitted-bg);
+  color: var(--status-submitted-text);
+}
+
+.info {
+  background: var(--status-progress-bg);
+  color: var(--status-progress-text);
+}
+
+.success {
+  background: var(--status-resolved-bg);
+  color: var(--status-resolved-text);
+}
+
+.text {
+  display: grid;
+  margin: 0;
+  min-width: 0;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

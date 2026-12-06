@@ -1,0 +1,24 @@
+.wrap {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+/* Voted state: tinted so it reads as "on" without relying on color alone (the label also changes to "Voted") */
+.wrap button[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-strong);
+  color: var(--color-accent-strong);
+}
+
+.count {
+  padding-left: var(--space-2);
+  border-left: 1px solid currentColor;
+  font-weight: 500;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}

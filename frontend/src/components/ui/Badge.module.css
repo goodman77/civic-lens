@@ -1,0 +1,45 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pill {
+  padding: 0.35rem 0.7rem;
+  font-weight: 600;
+}
+
+.tag {
+  padding: 0.4rem 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.neutral {
+  background: var(--status-closed-bg);
+  color: var(--status-closed-text);
+}
+
+.accent {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+.warning {
+  background: var(--status-submitted-bg);
+  color: var(--status-submitted-text);
+}
+
+.info {
+  background: var(--status-progress-bg);
+  color: var(--status-progress-text);
+}
+
+.success {
+  background: var(--status-resolved-bg);
+  color: var(--status-resolved-text);
+}

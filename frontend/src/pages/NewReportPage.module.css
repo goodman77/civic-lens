@@ -1,0 +1,8 @@
+.card {
+  max-width: 48rem;
+}
+
+.intro {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-muted);
+}

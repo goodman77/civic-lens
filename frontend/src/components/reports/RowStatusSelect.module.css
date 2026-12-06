@@ -1,0 +1,30 @@
+.wrap {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+}
+
+.select {
+  width: auto;
+  min-width: 9.5rem;
+  min-height: 40px;
+}
+
+.error {
+  margin: 0;
+  max-width: 16rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-danger);
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .wrap {
+    justify-items: start;
+  }
+
+  .error {
+    text-align: left;
+  }
+}

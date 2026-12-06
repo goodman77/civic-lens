@@ -1,0 +1,77 @@
+.hero {
+  padding-block: var(--space-8);
+  background: var(--color-accent-tint);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.heroTitle {
+  margin: var(--space-4) 0;
+}
+
+.heroText {
+  max-width: 34rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.sectionTitle {
+  margin-bottom: var(--space-5);
+  /* Keeps the heading clear of the sticky header when it is scrolled into view */
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.sectionTitle:focus {
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1024px) {
+  .heroInner {
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding-block: var(--space-7);
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Short category labels fit two per row on phones */
+  .gridCompact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On very narrow phones two category cards per row leave too little room for "intersection", so they stack */
+@media (max-width: 420px) {
+  .gridCompact {
+    grid-template-columns: 1fr;
+  }
+}

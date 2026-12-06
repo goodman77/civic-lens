@@ -1,0 +1,40 @@
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.help {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.pending {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.pending p {
+  margin: 0;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.form select {
+  width: auto;
+  min-width: 14rem;
+}
+
+.form textarea {
+  width: 100%;
+}

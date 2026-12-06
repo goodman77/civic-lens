@@ -1,0 +1,63 @@
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.labels {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.numbers {
+  font-weight: 600;
+}
+
+.percent {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--status-closed-bg);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+
+/* The status text colors are dark enough to read as a bar on the light track (3:1 or better) */
+.fill[data-status="open"] {
+  background: var(--status-submitted-text);
+}
+
+.fill[data-status="in_progress"] {
+  background: var(--status-progress-text);
+}
+
+.fill[data-status="resolved"] {
+  background: var(--status-resolved-text);
+}
+
+.fill[data-status="closed"] {
+  background: var(--status-closed-text);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}

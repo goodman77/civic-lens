@@ -1,0 +1,48 @@
+/* Sits on its own line under the row, so it takes the full width of the row */
+.bar {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.waiting {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: right;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.form {
+  flex-basis: 100%;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.form select {
+  width: auto;
+  min-width: 14rem;
+  justify-self: start;
+}
+
+.form textarea {
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-danger);
+}

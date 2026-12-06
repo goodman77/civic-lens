@@ -1,0 +1,48 @@
+# CivicLens and its PostgreSQL database, started together. Used for the EC2 demo.
+#
+# Settings come from a file named .env next to this one (copy .env.example). Never commit it.
+#
+# First start on a new database (the order matters: the tables must exist before the app starts):
+#   docker compose up -d db
+#   docker compose run --rm app npx sequelize-cli db:migrate
+#   docker compose run --rm app npx sequelize-cli db:seed:all     # optional demo accounts and reports
+#   docker compose up -d --build
+#
+# After that, the app is on http://localhost (or http://<server-public-ip> on EC2).
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: civiclens
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+      POSTGRES_DB: civiclens
+    volumes:
+      # Keeps the data when the container is recreated. "docker compose down -v" deletes it.
+      - civiclens-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civiclens -d civiclens"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # No "ports" here on purpose: only the app container can reach the database.
+
+  app:
+    build: .
+    image: civiclens
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # "db" is the name of the service above. Use letters and numbers only in DB_PASSWORD.
+      DB_URL: postgresql://civiclens:${DB_PASSWORD}@db:5432/civiclens
+      JWT_KEY: ${JWT_KEY:?Set JWT_KEY in the .env file}
+      SALT: "10"
+    ports:
+      # The page and the API share one address, so CORS_ORIGIN is not needed.
+      - "${APP_PORT:-80}:4000"
+
+volumes:
+  civiclens-db:

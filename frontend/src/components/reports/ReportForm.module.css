@@ -1,0 +1,25 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* A select doesn't need the full width of the form */
+.category {
+  max-width: 24rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 700px) {
+  .category {
+    max-width: none;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}

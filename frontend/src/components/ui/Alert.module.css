@@ -1,0 +1,48 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.body {
+  min-width: 0;
+}
+
+/* Links keep the alert's own (AA-checked) text color so they stay readable on every tone */
+.body a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.title {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.error {
+  background: var(--alert-error-bg);
+  color: var(--alert-error-text);
+}
+
+.success {
+  background: var(--alert-success-bg);
+  color: var(--alert-success-text);
+}
+
+.info {
+  background: var(--alert-info-bg);
+  color: var(--alert-info-text);
+}
+
+.warning {
+  background: var(--alert-warning-bg);
+  color: var(--alert-warning-text);
+}

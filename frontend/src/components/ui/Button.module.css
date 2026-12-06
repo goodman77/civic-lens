@@ -1,0 +1,77 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.sm {
+  min-height: 36px;
+  padding: 0.45rem 0.9rem;
+  font-size: var(--text-sm);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Darker teal keeps white text above the 4.5:1 AA contrast ratio */
+.primary {
+  background: var(--color-accent-strong);
+  color: var(--color-text-inverse);
+}
+
+.primary:hover {
+  background: var(--color-accent-strong-hover);
+  color: var(--color-text-inverse);
+}
+
+.secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-border-input);
+}
+
+.secondary:hover {
+  background: var(--color-accent-tint);
+  color: var(--color-primary);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.ghost:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-primary);
+}
+
+.danger {
+  background: var(--color-danger);
+  color: var(--color-text-inverse);
+}
+
+.danger:hover {
+  background: var(--color-danger-hover);
+  color: var(--color-text-inverse);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

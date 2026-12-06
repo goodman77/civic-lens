@@ -1,0 +1,49 @@
+/* Shared by the login, register, and password help pages */
+
+.header {
+  margin-bottom: var(--space-5);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Two short fields side by side (first and last name) */
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.switch {
+  margin: var(--space-5) 0 0;
+  color: var(--color-text-muted);
+}
+
+.aux {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* The right arrow icon turned around for "Back" links */
+.back {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
